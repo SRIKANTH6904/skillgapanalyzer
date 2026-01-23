@@ -3,13 +3,13 @@ import { BookOpen, Zap } from 'lucide-react';
 import SkillSlider from './SkillSlider';
 
 const SkillsInput = ({ skills, currentSkills, onSkillChange, onAnalyze, analyzing }) => (
-    <div className="bg-white rounded-xl shadow-lg p-6">
+    <div className="bg-white rounded-xl shadow-none p-4 h-full flex flex-col">
         <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
             <BookOpen size={24} className="text-indigo-600" />
             Rate Your Current Skills
         </h2>
 
-        <div className="space-y-1 max-h-96 overflow-y-auto pr-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 overflow-y-auto">
             {skills.map(skill => (
                 <SkillSlider
                     key={skill}

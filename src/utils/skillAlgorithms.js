@@ -1,3 +1,5 @@
+import { SKILL_RESOURCES } from '../data/learningResources';
+
 export const SkillAlgorithms = {
     calculateSkillScore: (current, required) => {
         const gap = required - current;
@@ -73,6 +75,7 @@ export const SkillAlgorithms = {
                 endWeek: currentWeek + duration - 1, duration,
                 priority: gap.priority, currentLevel: gap.current,
                 targetLevel: gap.required, resources,
+                youtubeVideos: SKILL_RESOURCES[gap.skill] || [],
                 milestones: [
                     `Week ${currentWeek}: Core concepts & basics`,
                     `Week ${currentWeek + 1}: Hands-on practice`,

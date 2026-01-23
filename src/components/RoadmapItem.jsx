@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, Star, ChevronRight } from 'lucide-react';
+import { Clock, Star, ChevronRight, Youtube, PlayCircle } from 'lucide-react';
 
 const RoadmapItem = ({ item, index }) => {
     const getPriorityColor = (priority) => {
@@ -81,6 +81,29 @@ const RoadmapItem = ({ item, index }) => {
                     ))}
                 </div>
             </div>
+
+            {item.youtubeVideos && item.youtubeVideos.length > 0 && (
+                <div className="bg-white rounded-lg p-3 mt-3">
+                    <div className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                        <Youtube size={16} className="text-red-600" />
+                        Recommended Video Tutorials:
+                    </div>
+                    <div className="space-y-2">
+                        {item.youtubeVideos.map((video, vIdx) => (
+                            <a
+                                key={vIdx}
+                                href={video.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 text-sm text-indigo-600 hover:text-indigo-800 hover:underline group"
+                            >
+                                <PlayCircle size={14} className="group-hover:scale-110 transition-transform" />
+                                {video.title}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
